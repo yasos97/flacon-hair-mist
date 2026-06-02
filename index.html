@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sourcing Flacons - Hair Mist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #cba36b; /* Cosmetic Gold */
+            --bg: #f9f9f9;
+            --surface: #ffffff;
+            --text: #222222;
+            --text-light: #777777;
+            --border: #eaeaea;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: var(--surface);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        p.subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 1rem;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem 1rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: var(--primary);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1.5rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vendor {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .vendor.Pinterest { background: #E60023; color: white; }
+        .vendor.Alibaba { background: #FF6A00; color: white; }
+        .vendor.AliExpress { background: #E62E04; color: white; }
+
+        .description {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: var(--text);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .spacer {
+            flex-grow: 1;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            text-align: center;
+            background: var(--text);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .tag {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .btn-like {
+            background: none;
+            border: none;
+            color: #dcdcdc;
+            font-size: 1.6rem;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            transition: color 0.3s, transform 0.3s;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            outline: none;
+        }
+        .btn-like:hover {
+            transform: scale(1.15);
+        }
+        .btn-like.liked {
+            color: #e63946;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .btn-toggle-fav {
+            padding: 0.8rem 1.5rem;
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-toggle-fav:hover {
+            background: rgba(203, 163, 107, 0.1);
+        }
+        .btn-toggle-fav.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            transition: transform 0.3s;
+            outline: none;
+        }
+        .btn-delete:hover {
+            transform: scale(1.15);
+            color: #333;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .modal-content h2 { margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .btn-primary { background: var(--text); color: white; border: none; cursor: pointer; flex: 1; }
+        .btn-primary:hover { background: var(--primary); }
+        .btn-secondary { background: #eee; color: var(--text); border: none; cursor: pointer; flex: 1; }
+        .btn-secondary:hover { background: #ddd; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sourcing : Flacons Brume Capillaire</h1>
+    <p class="subtitle">Sélection de 112 flacons en verre (AliExpress & Alibaba) avec fonctionnalité de favoris pour votre lancement de marque au Maroc.</p>
+</header>
+
+<div class="container">
+    <div class="stats-bar">
+        <div class="stat-item"><div class="stat-value" id="count-total">112</div><div class="stat-label">Total Flacons</div></div>
+        <div class="stat-item"><div class="stat-value">40</div><div class="stat-label">AliExpress</div></div>
+        <div class="stat-item"><div class="stat-value">72</div><div class="stat-label">Alibaba (Grossiste)</div></div>
+    </div>
+
+    <div class="controls" style="flex-wrap: wrap; gap: 10px;">
+        <button id="btn-fav" class="btn-toggle-fav">🤍 Afficher mes favoris uniquement</button>
+        <button id="btn-add" class="btn-toggle-fav" style="color: var(--text); border-color: var(--border);">➕ Ajouter un flacon</button>
+        <button id="btn-reset" class="btn-toggle-fav" style="background: transparent; color: #888; border-color: transparent;">♻️ Restaurer les masqués</button>
+    </div>
+
+    <div class="grid" id="bottle-grid">
+        <!-- JS will populate cards here -->
+    </div>
+</div>
+
+<div class="modal-overlay" id="add-modal">
+    <div class="modal-content">
+        <h2>Ajouter un flacon personnalisé</h2>
+        <form id="add-form">
+            <div class="form-group">
+                <label>Nom / Description</label>
+                <input type="text" id="input-desc" placeholder="Ex: Joli flacon rose 50ml" required>
+            </div>
+            <div class="form-group">
+                <label>Lien de l'image (URL)</label>
+                <input type="url" id="input-img" placeholder="https://..." required>
+            </div>
+            <div class="form-group">
+                <label>Lien du produit (URL)</label>
+                <input type="url" id="input-url" placeholder="https://..." required>
+            </div>
+            <div class="form-group">
+                <label>Fournisseur</label>
+                <select id="input-vendor">
+                    <option value="AliExpress">AliExpress</option>
+                    <option value="Alibaba">Alibaba</option>
+                    <option value="Personnalisé">Autre</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-primary" style="margin-top: 0;">Ajouter</button>
+                <button type="button" class="btn btn-secondary" id="modal-close" style="margin-top: 0;">Annuler</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Data from AliExpress (40 items)
+    const rawData1 = `[{"description":"4 PACK Amber Small Glass Spray Bottles, Empty Spray Bottle for Hair, Plants, Perfume - Fine Mist, Mini Spray Bottle","price":"4 PACK Amber Small Glass Spray Bottles, Empty Spray Bottle for Hair, Plants, Perfume - Fine Mist, Mini Spray Bottle","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012379841716.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S1e72e76732a240a1879650d0b5b54a78j.jpg_480x480q75.jpg_.avif"]},{"description":"Empty Spray Bottle Amber Glass Travel Outdoor Refillable Portable Refillable Shampoo Perfume Liquid Atomizer Spray Bottles Pump","price":"Empty Spray Bottle Amber Glass Travel Outdoor Refillable Portable Refillable Shampoo Perfume Liquid Atomizer Spray Bottles Pump","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005001781235230.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S98f52f33221043d18968c2572bdac56cE.jpg_480x480q75.jpg_.avif"]},{"description":"50 Pcs 10ml 30ml Glass Perfume Bottles Glass Empty Spray Atomizer Refillable Container for Travel Plants Hair Cleaning Skin Care","price":"50 Pcs 10ml 30ml Glass Perfume Bottles Glass Empty Spray Atomizer Refillable Container for Travel Plants Hair Cleaning Skin Care","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005010407091575.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S4afad8a3403441f289939210483f2b51g.jpg_480x480q75.jpg_.avif"]},{"description":"15ml 30ml 100ml Essential Oil Spray Bottle Bright Silver Fine Mist Perfume Atomizer Refillable Empty Glass Bottle shampoo NEW","price":"15ml 30ml 100ml Essential Oil Spray Bottle Bright Silver Fine Mist Perfume Atomizer Refillable Empty Glass Bottle shampoo NEW","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005006305235450.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Se294cce9e5b44273803a32fb49e5c0c9w.jpg_480x480q75.jpg_.avif"]},{"description":"1/ 5PCS 10/15/20/30/50/100ml Essential Oil Spray Bottle Green Fine Mist Perfume Atomizer Refillable Empty Glass Bottles shampoo","price":"1/ 5PCS 10/15/20/30/50/100ml Essential Oil Spray Bottle Green Fine Mist Perfume Atomizer Refillable Empty Glass Bottles shampoo","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005006266821052.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S063905a96e2e4052bba46008950e58609.jpeg_480x480q75.jpeg_.avif"]},{"description":"15ml 30ml 100ml Essential Oil Spray Bottle Bright Black Fine Mist Perfume Atomizer Refillable Glass Bottles Empty bottle shampoo","price":"15ml 30ml 100ml Essential Oil Spray Bottle Bright Black Fine Mist Perfume Atomizer Refillable Glass Bottles Empty bottle shampoo","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005006000669002.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S3fcfcffcb88c4496a5f082e2fe1fc0b9u.jpg_480x480q75.jpg_.avif"]},{"description":"1x 3x Essential Oil 30ml 100ml Spray Bottles Fine Mist Perfume Atomizer Refillable Gradient Glass Bottle Empty bottle shampoo","price":"1x 3x Essential Oil 30ml 100ml Spray Bottles Fine Mist Perfume Atomizer Refillable Gradient Glass Bottle Empty bottle shampoo","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005006428401726.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S701a9177dd824b60af84cacc51341eefU.jpg_480x480q75.jpg_.avif"]},{"description":"5pcs 10pcs 10/15/20/30/50/100ml Spray Bottles Fine Mist Perfume Atomizer Sprayer Lid Refillable Black Glass Empty Bottle Shampoo","price":"5pcs 10pcs 10/15/20/30/50/100ml Spray Bottles Fine Mist Perfume Atomizer Sprayer Lid Refillable Black Glass Empty Bottle Shampoo","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005007173086971.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S65d264af6f694f50bd6341f3c55d99dbr.jpg_480x480q75.jpg_.avif"]},{"description":"5pcs 10pcs 20pcs 50ml Transparent Black Perfume Bottles Travel Pocket Glass Spray Bottles Empty Bottles Mist Spray Bottle","price":"5pcs 10pcs 20pcs 50ml Transparent Black Perfume Bottles Travel Pocket Glass Spray Bottles Empty Bottles Mist Spray Bottle","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005005708869263.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sce85c5e6a75a4f2ca090afdccc15a922J.jpg_480x480q75.jpg_.avif"]},{"description":"15/30/50/100ml Essential Oil Spray Bottle Blue Fine Mist Perfume Atomizer Refillable Empty Glass Bottles Serum Pump Shampoo","price":"15/30/50/100ml Essential Oil Spray Bottle Blue Fine Mist Perfume Atomizer Refillable Empty Glass Bottles Serum Pump Shampoo","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005006267011276.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S7462a232f28f4dc09a85eff071b5a410w.jpg_480x480q75.jpg_.avif"]},{"description":"2PCS 250/500ml Empty Amber Glass Refillable Spray Bottle Ideal for Essential Oils Plants Watering Cleaning Solutions Hair Mister","price":"2PCS 250/500ml Empty Amber Glass Refillable Spray Bottle Ideal for Essential Oils Plants Watering Cleaning Solutions Hair Mister","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005008741636423.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sb0b94581241e4411b90b273fd3c8e3cc8.jpg_480x480q75.jpg_.avif"]},{"description":"1x 5x 15ml 30ml 100ml Essential Oil Spray Bottle Black Fine Mist Perfume Atomizer Refillable Glass Bottles Empty bottle shampoo","price":"1x 5x 15ml 30ml 100ml Essential Oil Spray Bottle Black Fine Mist Perfume Atomizer Refillable Glass Bottles Empty bottle shampoo","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005007504689631.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S6b834935a5b04120a73b34baf4872428E.jpg_480x480q75.jpg_.avif"]},{"description":"2Pcs Glass Spray Bottles Refillable Amber Spray Bottles Small Empty Liquid Fine Mist for Travel Essential Oils","price":"2Pcs Glass Spray Bottles Refillable Amber Spray Bottles Small Empty Liquid Fine Mist for Travel Essential Oils","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012310797429.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sedf75a8a1a0647a2b837cecd1250fde9r.jpg_480x480q75.jpg_.avif"]},{"description":"[G] 20ml Refillable Perfume Bottle Portable Glass Spray Bottle Travel Empty Cosmetics Liquid Container Mini Atomizer Dispenser","price":"[G] 20ml Refillable Perfume Bottle Portable Glass Spray Bottle Travel Empty Cosmetics Liquid Container Mini Atomizer Dispenser","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012368107945.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sb8b5d1aaf4ce415f8e1e86576895a95dx.jpg_480x480q75.jpg_.avif"]},{"description":"10PCS 2ML 3ML 5ML 10ML Refillable Perfume Bottle with Scale Mini Glass Spray Bottle Fragrance Atomizer for Travel Purse Portable","price":"10PCS 2ML 3ML 5ML 10ML Refillable Perfume Bottle with Scale Mini Glass Spray Bottle Fragrance Atomizer for Travel Purse Portable","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005009552136531.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S06adec27540b470290b6534ec12696fbC.jpg_480x480q75.jpg_.avif"]},{"description":"WESTTUNE 250ml/500ml/1000ml Graduated Round Glass Reagent Bottle Laboratory Transparent Sealed Bottle with Blue Screw Cap GL80","price":"WESTTUNE 250ml/500ml/1000ml Graduated Round Glass Reagent Bottle Laboratory Transparent Sealed Bottle with Blue Screw Cap GL80","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005009347029888.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Seb477dd4aec04726ac830cc52c2a3e51s.jpg_480x480q75.jpg_.avif"]},{"description":"1 Pc Dual-head Perfume Atomizer Bottles, Refillable Travel Size Leakproof Glass Spray Bottles, 10ml Portable Dispenser","price":"1 Pc Dual-head Perfume Atomizer Bottles, Refillable Travel Size Leakproof Glass Spray Bottles, 10ml Portable Dispenser","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012234870321.html","imageUrls":["https://ae01.alicdn.com/kf/S1887a285b60743859ac7bdbfca5e0896Z/154x64.png"]},{"description":"12-piece set, 30ml transparent glass perfume bottle, reusable fine mist spray bottle, portable square spray bottle","price":"12-piece set, 30ml transparent glass perfume bottle, reusable fine mist spray bottle, portable square spray bottle","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012388842811.html","imageUrls":["https://ae01.alicdn.com/kf/S1887a285b60743859ac7bdbfca5e0896Z/154x64.png"]},{"description":"10 pcs Amber Glass Dropper Roll-on Spray Bottle 5/10/15/30ml UV Protection Refillable for Essential Oil Serum Perfume Cosmetics","price":"10 pcs Amber Glass Dropper Roll-on Spray Bottle 5/10/15/30ml UV Protection Refillable for Essential Oil Serum Perfume Cosmetics","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012394187848.html","imageUrls":["https://ae01.alicdn.com/kf/S1887a285b60743859ac7bdbfca5e0896Z/154x64.png"]},{"description":"3268 Spray Bottle Alcohol Bottling Small Spraying Fine Mist Travel Portable Empty Bottle Atomized Makeup Remover Disinfection","price":"3268 Spray Bottle Alcohol Bottling Small Spraying Fine Mist Travel Portable Empty Bottle Atomized Makeup Remover Disinfection","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005008473391506.html","imageUrls":["https://ae01.alicdn.com/kf/S1887a285b60743859ac7bdbfca5e0896Z/154x64.png"]},{"description":"8/16PCS Perfume Bottle Portable Glass Refillable Spray Bottle Atomizer Container Women Perfume Pump Travel Bottle","price":"8/16PCS Perfume Bottle Portable Glass Refillable Spray Bottle Atomizer Container Women Perfume Pump Travel Bottle","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005007389813863.html","imageUrls":["https://ae01.alicdn.com/kf/S1887a285b60743859ac7bdbfca5e0896Z/154x64.png"]},{"description":"1pc 5/10/20/30/50/100ML Brown Glass Spray Bottle Portable Perfume Essential Oil Press Pump Amber Glass Travel Refillable Bottles","price":"1pc 5/10/20/30/50/100ML Brown Glass Spray Bottle Portable Perfume Essential Oil Press Pump Amber Glass Travel Refillable Bottles","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012157429099.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sc3269877b3de492c8f82e3efd7c3a475L.jpg_480x480q75.jpg_.avif"]},{"description":"Double head dual-use ball spray bottle, cylindrical perfume sub bottle, travel portable cosmetics transparent glass bottle","price":"Double head dual-use ball spray bottle, cylindrical perfume sub bottle, travel portable cosmetics transparent glass bottle","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012327887791.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S5fc4717d02b74056b0e60bf8a17bda08e.jpg_480x480q75.jpg_.avif"]},{"description":"3327 Spray Bottle Travel Bottles Toner Alcohol Superfine Mist Face Water Replenishment Portable Spray Empty Bottle","price":"3327 Spray Bottle Travel Bottles Toner Alcohol Superfine Mist Face Water Replenishment Portable Spray Empty Bottle","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005007693537180.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S9c74163c1cc141458fcb1ca5ec7cea7bX.jpg_480x480q75.jpg_.avif"]},{"description":"New 1/3pcs 10ml Double-Use Amber glass Roller Bottle Fine Spray Atomizer perfume Essential Oil Portable Travel Cosmetic Containe","price":"New 1/3pcs 10ml Double-Use Amber glass Roller Bottle Fine Spray Atomizer perfume Essential Oil Portable Travel Cosmetic Containe","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012384892806.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S8a21a6fedad44bdebd082b26286244a8K.jpg_480x480q75.jpg_.avif"]},{"description":"30/50/100ml Flat Square Glass Perfume Spray Bottle, Press Atomizer Empty, Refillable Cosmetic Container","price":"30/50/100ml Flat Square Glass Perfume Spray Bottle, Press Atomizer Empty, Refillable Cosmetic Container","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012092387948.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Scab00a571e8b486181d62cbd268c5e5e3.jpg_480x480q75.jpg_.avif"]},{"description":"15ml/25ml/30ml/35ml/40ml/45ml/50ml/55ml/60ml/80ml/100ml Small Glass Test Tube with Cork Stopper Dragees Jars Bottles 24 pieces","price":"15ml/25ml/30ml/35ml/40ml/45ml/50ml/55ml/60ml/80ml/100ml Small Glass Test Tube with Cork Stopper Dragees Jars Bottles 24 pieces","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/32813289039.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/H61a207ecd3b54c27b3ef40d92c05133a6.jpg_480x480q75.jpg_.avif"]},{"description":"Spray bottle new push-type lotion essence liquid foundation cosmetic 50g cream bottle repackaged glass bottle Refillable Bottles","price":"Spray bottle new push-type lotion essence liquid foundation cosmetic 50g cream bottle repackaged glass bottle Refillable Bottles","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005006108254304.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S262bb3dd6bdb4cd7909c924d59a6edcem.jpg_480x480q75.jpg_.avif"]},{"description":"1 Refillable Makeup Spray Bottle, Empty Perfume Spray Bottle, Colored Glass Bottle, Replacement Container for Storing Perfume, Essential Oils, Liquid Cosmetics, Etc","price":"1 Refillable Makeup Spray Bottle, Empty Perfume Spray Bottle, Colored Glass Bottle, Replacement Container for Storing Perfume, Essential Oils, Liquid Cosmetics, Etc","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012347174945.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S39d510988ce3415ea1ee1eaee58ed0eaV.jpg_480x480q75.jpg_.avif"]},{"description":"15/30/60ML Amber Clear Glass Spray Bottle Refillable Perfume Fine Mist Atomizer Dispenser Lotion Pump Liquid Dropper Bottles","price":"15/30/60ML Amber Clear Glass Spray Bottle Refillable Perfume Fine Mist Atomizer Dispenser Lotion Pump Liquid Dropper Bottles","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005006751511088.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S92d0663a4d194af9b1bb8c5ca21dd86c7.jpg_480x480q75.jpg_.avif"]},{"description":"New 6pcs/set 30/50g Cream Jar 30-120ml Lotion /Spray Pump Bottle Perfume/Toner Glass Travel Set Bottle Empty Container Portable","price":"New 6pcs/set 30/50g Cream Jar 30-120ml Lotion /Spray Pump Bottle Perfume/Toner Glass Travel Set Bottle Empty Container Portable","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005009304366554.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S517e847d4d55401b83db7b835b664d1b0.jpg_480x480q75.jpg_.avif"]},{"description":"20/30/50/100ml Black Glass Perfume Split Bottle, Press Fine Mist Spray, Empty Refillable Travel Atomizer","price":"20/30/50/100ml Black Glass Perfume Split Bottle, Press Fine Mist Spray, Empty Refillable Travel Atomizer","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012090883736.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S1445f7a30309460a9e042463215959f4O.jpg_480x480q75.jpg_.avif"]},{"description":"15 Pieces Glass Spray Bottles Empty Perfume Atomizer Refillable Mister Reusable 100ml Clear Fine Mist Sprayer Pump for Traveling","price":"15 Pieces Glass Spray Bottles Empty Perfume Atomizer Refillable Mister Reusable 100ml Clear Fine Mist Sprayer Pump for Traveling","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005009338885841.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sf33ee832c4e44dd6b6659e3f6780d98d6.jpg_480x480q75.jpg_.avif"]},{"description":"Empty 150ml120ml100ML Bamboo Lid Frosted Glass Spray Bottle With Fine Mist Despenser for Liquid Perfume Toiletries Containers","price":"Empty 150ml120ml100ML Bamboo Lid Frosted Glass Spray Bottle With Fine Mist Despenser for Liquid Perfume Toiletries Containers","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005005557394243.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S90a51dfa45004f778cd4a4f81a5d42d5I.jpg_480x480q75.jpg_.avif"]},{"description":"50Pcs 5/10/15ml Perfume Bottle Aluminum Sprayer Fine Mist Frosted Glass Perfume Sprayers, Multi-Sizes, Eco-Reusable, w/Boxes","price":"50Pcs 5/10/15ml Perfume Bottle Aluminum Sprayer Fine Mist Frosted Glass Perfume Sprayers, Multi-Sizes, Eco-Reusable, w/Boxes","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005009799384602.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S452cb0fbe30f4318b30933ac87d82a24d.jpg_480x480q75.jpg_.avif"]},{"description":"Glass Perfume Spray Bottle 30ml Essential Oils Perfume Black Frosted Matte Bottle Atomizer Refillable Flat Spray with Wooden Cap","price":"Glass Perfume Spray Bottle 30ml Essential Oils Perfume Black Frosted Matte Bottle Atomizer Refillable Flat Spray with Wooden Cap","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005007501147146.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sf8d5e3b20ac44b28837bd7d3488087e4M.jpg_480x480q75.jpg_.avif"]},{"description":"5/10Pcs 2/3/5/10ml Clear Glass Mini Refillable Perfume Bottle Spray Empty Bottles Portable Cosmetic Travel Tool Sample Container","price":"5/10Pcs 2/3/5/10ml Clear Glass Mini Refillable Perfume Bottle Spray Empty Bottles Portable Cosmetic Travel Tool Sample Container","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012335362841.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/Sa117fe2e66f14b29ab08f4f6796e16aah.jpg_480x480q75.jpg_.avif"]},{"description":"Lab Glass Sample Bottle 2ml 3ml 4ml 5ml 10ml 15ml 20ml 30ml 40ml 50ml 60ml Clear Glass Vial Used for Containing Reagents/powders","price":"Lab Glass Sample Bottle 2ml 3ml 4ml 5ml 10ml 15ml 20ml 30ml 40ml 50ml 60ml Clear Glass Vial Used for Containing Reagents/powders","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005008641890199.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S9589c163e65c496bb987bb0619d3baa1N.jpg_480x480q75.jpg_.avif"]},{"description":"1ml with Atomizer Sprayer Refillable Amber Glass Spray Bottle for Perfume Essential Oil 1pcs 5ml-100ml with Atomizer Sprayer","price":"1ml with Atomizer Sprayer Refillable Amber Glass Spray Bottle for Perfume Essential Oil 1pcs 5ml-100ml with Atomizer Sprayer","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005012018729288.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S56ee6c1d4806402d8ec6340afe5290a4A.jpg_480x480q75.jpg_.avif"]},{"description":"Perfume Bottles Refillable 5ml-100ml Rose Lid Pink Glass Aromatherapy Liquid for Essential Massage Oil Pipette Mist Spray Bottle","price":"Perfume Bottles Refillable 5ml-100ml Rose Lid Pink Glass Aromatherapy Liquid for Essential Massage Oil Pipette Mist Spray Bottle","websiteName":"AliExpress","productUrl":"https://www.aliexpress.com/item/1005005030306726.html","imageUrls":["https://ae-pic-a1.aliexpress-media.com/kf/S1ed9048b4875407592c83c549c911a94M.jpg_480x480q75.jpg_.avif"]}]`;
+
+    // Data from Alibaba & Pinterest (60 items)
+    const rawData2 = `[
+  {"description":"Empty Amber Glass Olive Oil Hair Spray - Buy Olive Oil Hair Spray ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/empty-amber-glass-olive-oil-hair_60839258158.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.n3iuR9yM9XS6jeL_vnfAbQHaHa%3Fpid%3DApi&f=1&ipt=81b70833c67546405cf0b4c06ebfcd30c8a1808e69d27699f7fc2e82f5c0f938&ipo=images"]},
+  {"description":"2025 Hot Glass Bottle Hair Care Oil Trigger Spray Bottle Empty 500ml ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/2025-Hot-Glass-Bottle-Hair-Care_1601405339614.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.9g_wZnBzcVytwKjsk-S6iwHaHa%3Fpid%3DApi&f=1&ipt=c296eaab97033d98a94c9f359e2b4e54da7026d86c93b20a7cffb1e482092fb4&ipo=images"]},
+  {"description":"Wholesale Square Rectangular 50ml 100ml Empty Hair Oil Bottle","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Luxury-Wholesale-Square-rectangular-50Ml-100Ml_1600441884101.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.rytcIOUbeIpP3vpul2ChWwHaHa%3Fpid%3DApi&f=1&ipt=353dd3849b5d6381873821f5c56ba1855a30aaed6ad8846a390795d1e8c4d305&ipo=images"]},
+  {"description":"Hangzhou Sunshine Empty Glass Hair Oil Bottles - 15ml, 30ml, 50ml","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Hangzhou-Sunshine-Empty-15ml-30ml-50ml_60669663528.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.Rrl4Vo418xCzBmBTUwpxdQHaHa%3Fpid%3DApi&f=1&ipt=a98b12ef6faf307de0393e485688b11ff562c240c3c70519bfb4d0285827e244&ipo=images"]},
+  {"description":"Luxury 5ml Hair 15ml Bottle Droppers 2021 Trending Products Oil Press ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/luxury-5ml-hair-15ml-bottle-droppers_1600578181537.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.WDAq8Ou44XyWtWEALwhu1gHaEK%3Fpid%3DApi&f=1&ipt=732703c4f5e2328eaa514710d9a4ba2cea58699d3259e80d0edd787304fec344&ipo=images"]},
+  {"description":"Black Lotion Pump 100ml Dark Amber Hair Essential Oil Glass Bottle ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/black-lotion-pump-100ml-dark-amber_60598082556.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.zyxI4PWrsDBvTu5jdchZqQHaHa%3Fpid%3DApi&f=1&ipt=48c90904c4b88a10a2c6be126b821366472a503c24f884805a9c262102d7e67a&ipo=images"]},
+  {"description":"TWG Hair Essence Oil Mist - Nourishing & Long Lasting Fragrance","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/TWG-High-Quality-Long-Lasting-Fragrance_1601488963446.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.us3ulIqa76RWEiVrFUqCfwHaHa%3Fpid%3DApi&f=1&ipt=75ca512f45468b96e99eede51b3f5a5457625773a2532d585f1fb40f47cdfff3&ipo=images"]},
+  {"description":"Clear Frosted 20ml 30ml Luxury Glass Serum Eye Essential Oil Glass ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Clear-Frosted-20ml-30ml-Luxury-Glass_10000014763930.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.oT5tECgdLiM-8UepOkGS4gHaHa%3Fpid%3DApi&f=1&ipt=01a6e9e5dbc4eec66031659bc8d8d7f08f35c055e7c6cd61d3d3bc43ce668cbc&ipo=images"]},
+  {"description":"Luxury Packaging for Hair Cosmetic Essential Oil - 50ml","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Luxury-Packaging-50ml-Hair-Cosmetic-Essential_60666680412.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.Dj4D8j_9ZXIYHqUQSRlIgAHaHa%3Fpid%3DApi&f=1&ipt=3abeb26e1eb83b5d645c54aa5f3e57ce7c99986d8646913ab21b621f60171c7a&ipo=images"]},
+  {"description":"High Quality Flat Square 50ml 100ml Glass Hair Oil Bottle With Dropper ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/high-quality-flat-square-50ml-100ml_60833888662.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.mhLHwFdLGrTrRqr0IETKoQHaHa%3Fpid%3DApi&f=1&ipt=f5e2d41dc8ea603acea5ba40b7cf6fcf60f1ceb9fcde570c48634f06c9800de5&ipo=images"]},
+  {"description":"Wholesale Custom Logo Round Perfume Bottle - 50ml","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Wholesale-Custom-Logo-Round-Perfume-Bottle_1600520475847.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP._1BezjjwkOE-i5I93U1smwHaHa%3Fpid%3DApi&f=1&ipt=c32322006a5dbe934b04c51841b983bb08359fc7cde99589607de39d6fe5708b&ipo=images"]},
+  {"description":"20ml 30ml 40ml 50ml 60ml 80ml 100ml Clear Cosmetic Serum Bottle Hair ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/20ml-30ml-40ml-50ml-60ml-80ml_60813515432.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.tcFHAsih2rUNvLoRBBjGFwHaHa%3Fpid%3DApi&f=1&ipt=57f4335358c83b9e509c0a78157ebc880e5c5e374d30b23fe930fbfb8fd97aaf&ipo=images"]},
+  {"description":"Mini 30ml 50ml 60ml Skin Care Packaging Round Lotion Bottle Pump Serum ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Mini-30ml-50ml-60ml-Skin-Care_1600573652955.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.dT1GlwO8Z_kzN-XZ852yLAHaHa%3Fpid%3DApi&f=1&ipt=5ab0162146ff3406703b434fb665fa46ecb0eb7d0d33589405c979b1271ccce4&ipo=images"]},
+  {"description":"Fine Mist Golden 100ml Glass Spray Bottle,10 Ml 15 Ml 30 Ml 50 Ml 100 ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/fine-mist-golden-100ml-glass-spray_60724667068.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.Msp_RIisGkq5DOuGLix_agHaHa%3Fpid%3DApi&f=1&ipt=1585fd32dc1cee2fac0626541e605a02122bdc3c93417c46a68681290637e070&ipo=images"]},
+  {"description":"Custom Salon Continuous Mist Spray Bottle Bulk Reusable Refillable ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Custom-Salon-Continuous-Mist-Spray-Bottle_1600426163822.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.HWnsJ6g_oEifAKJz0GgpZgHaHa%3Fpid%3DApi&f=1&ipt=1a3a8ef89bce994d4380625b6f5b17e9bca0b18eb4a8fa9697fc13618fd5173f&ipo=images"]},
+  {"description":"Hairdressing Bottle 500ml Trigger Hair Salon Fine Mist Sprayer Reusable ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Hairdressing-Bottle-500ML-Trigger-Hair-Salon_60807795598.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.JfZVtrIeHGp4zczlaPOygwHaHa%3Fpid%3DApi&f=1&ipt=c6f069209494b94af784e3f2cd6d59977e4c48246c15a5e1caa52ac36e2843df&ipo=images"]},
+  {"description":"Fancy Empty Elegant 50ml/1.7oz Amber Frost Square Hair Oil Glass ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Fancy-Empty-Elegant-50ml-1-7OZ_60818551886.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.dxYJDg1sW1PNzCKcuThYTgHaHa%3Fpid%3DApi&f=1&ipt=77766b929bf2cd735fc2447ae69b093f86d6ee98e8e242881a9753a5b35f1cb2&ipo=images"]},
+  {"description":"Hair Oil in Clear Bottle - Luxury Skincare Packaging","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Luxury-Skincare-Packaging-Customized-Dropper-Bottle_1600614300207.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.explicit.bing.net%2Fth%2Fid%2FOIP.EDfF2gj3zEg5h5R9e1lJEgHaHa%3Fpid%3DApi&f=1&ipt=d46a2e1ed127fcf0e396383597f6743ca8759e7d7ef92d242d54118590806706&ipo=images"]},
+  {"description":"200ml Body Mist Spray Bottle - Versatile Cosmetic Container","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/200ml-body-mist-spray-bottle_1600317123798.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.S3_C4EH4OyVTyXqRA-JM3QHaHa%3Fpid%3DApi&f=1&ipt=15bb94e828083ca19adf42f4078dbb9f76e23a0f3a1a9b0c5eac4e6a26aeabb7&ipo=images"]},
+  {"description":"Nice Flower Shaped Perfume Glass Bottle With Ross Shaped Cap - Buy ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/nice-flower-shaped-perfume-glass-bottle_60300887173.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.vbSMJOrxgX-bnc0OTDbqQAHaF7%3Fpid%3DApi&f=1&ipt=0228e04e4a5a44829b074160bab0a42bf9d9c5cf68b2707df3ff267dd28fa168&ipo=images"]},
+  {"description":"250ml 360ml 500ml Orange Water Mist Continuous Spray Bottle For Salon ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/250ml-360ml-500ml-orange-water-mist_62405237019.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.8hzkxaA49SQbyYFt1Kt9WAHaHa%3Fpid%3DApi&f=1&ipt=b13eb9d45de7f7add6acab6e3cc5cfcc1fb55e3453bd45c0979465b187901c5b&ipo=images"]},
+  {"description":"In Stock 30ml Flat Shoulder Multi-colored Cosmetic Glass Bottle Dropper ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/In-stock-30ml-Flat-Shoulder-Multi_1600622277163.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.ZOAFtOj_ALT5fO8o01E3cQHaEK%3Fpid%3DApi&f=1&ipt=95c16e67bba3b17d28793b200023e94e7ae51f4839642b16ed3df2552460e3f5&ipo=images"]},
+  {"description":"WOGU 12ml Empty Glass Perfume Bottle - Luxury & Customizable","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Luxury-12ml-Empty-Glass-Perfume-Bottle_62263039541.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.kd50U5RbRgCjtFm_xeW69AHaHa%3Fpid%3DApi&f=1&ipt=a1da9ec1350b1b0c7ca83acc188843af4805156769ac9d1ce5267e3ff1500681&ipo=images"]},
+  {"description":"Custom Bottle 500ml 750ml Empty Custom Fancy Wine Glass Bottles For ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/custom-bottle-500ml-750ml-empty-custom_1600302160663.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.HHIKY9X5wTeRH8bXfps40AHaHa%3Fpid%3DApi&f=1&ipt=3a70695187f9010d3bf3e89ff5c2eeb16d82984b0cc173493e0330a76095d18c&ipo=images"]},
+  {"description":"Premium bespoke 750 ml 750ml 700ml pewter metal labels rum whiskey ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Premium-bespoke-750-ml-750ml-700ml_62554663446.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.8KNJOm8h4yIpBR-bsjk3twHaHa%3Fpid%3DApi&f=1&ipt=e01b982dd1bb16ae954ae57ebbe64932056bc7d0d043e0846880616f2813506e&ipo=images"]},
+  {"description":"Gradient Pink Plastic Bottles - Customized Hair Care Packaging","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Hair-care-packaging-bottle-and-jars_1600725683608.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.p0Jx1rXOnHyWF-3T5gAM7gHaHa%3Fpid%3DApi&f=1&ipt=7034b865938db49a34908f43f230f39bc3191eb22ba0536280e2469af9f69c19&ipo=images"]},
+  {"description":"OEM Factory Price Caviar Hair Care Moisturizing Gold Caviar Anti ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/OEM-Factory-Price-Caviar-Hair-Care_1600898635856.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.rvoJno-F1O8Esqqgrs9dKgHaHa%3Fpid%3DApi&f=1&ipt=cb393cc343664d0e6096847f80605812da464f8d140cfdab3a68c729662a2681&ipo=images"]},
+  {"description":"30ml 50ml 100ml High White Round Glass Perfume Bottle - Buy High White ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/30ml-50ml-100ml-high-white-round_60132010451.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.VxBmshpYfhBnIHSpgBVLQgHaHg%3Fpid%3DApi&f=1&ipt=d890043bff37e486b1888b970c705de6de3404f685c665118440aab3735b4578&ipo=images"]},
+  {"description":"Wholesale Glass Bottle For Vodka Whisky Rum Wine Custom 500ml 700ml ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Wholesale-Glass-Bottle-For-Vodka-Whisky_1601024924749.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.Luf4_JNZ0Ct_vPfKvbgLqwHaHa%3Fpid%3DApi&f=1&ipt=76fb61ca36376d3ca0811278c46cc31240fabf44dd61007578c31aee71b7bddd&ipo=images"]},
+  {"description":"4oz Mist Spray Bottle Glass 120ml Boston Glass Round Bottle - Buy ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/4oz-Mist-Spray-Bottle-Glass-120ml_62176140084.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.r4xvjpOe92AXQkvDWZlHgQHaEJ%3Fpid%3DApi&f=1&ipt=fe3f3e537f7f200144c291a255e74f8077ccf6d29383d95c7d01440c8617840e&ipo=images"]},
+  {"description":"Shiny Gold Glass Perfume Bottle Fine Mist Sprayer Pump - Buy Mist ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Shiny-gold-glass-perfume-bottle-fine_60296962063.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.kQZk7oDUZAnH7GmHRsbRBwHaHa%3Fpid%3DApi&f=1&ipt=472107a75c35fdaeb260dee179f0df570cb8a326102448bc0bbe67af7800a14b&ipo=images"]},
+  {"description":"Custom labels logo 100ml 250ml 500ml 1000ml plastic bottles","price":"N/A","websiteName":"Alibaba","productUrl":"https://chinese.alibaba.com/product-detail/Custom-labels-logo-100ml-250ml-500ml-62523312019.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.-V7-n3yxU7lo__mJJPELBgHaHa%3Fpid%3DApi&f=1&ipt=9a5cbb318cf1f0412e399fb10d21bcd466b8a20ab26d5986faba65bfbb682f47&ipo=images"]},
+  {"description":"Matte Black Color 120ml Pet Fine Mist Spray Bottle - Buy Fine Mist ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Matte-black-color-120ml-PET-fine_60557538550.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.veVJNN1IHc4oqRAex_y8awHaHa%3Fpid%3DApi&f=1&ipt=b1201bbefb1c33b077d09dad8ca465f548ba5e1fbce5dda20fea6bd0b54c90e8&ipo=images"]},
+  {"description":"Custom Glass Body Perfume Bottle with Label 50ml Empty Roll on Bottle ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Custom-Glass-Body-Perfume-Bottle-with_1601621369067.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.explicit.bing.net%2Fth%2Fid%2FOIP.ZnhWPlU4ILlisCZrHVMVQQAAAA%3Fpid%3DApi&f=1&ipt=117ae88e3d6ad364a193bee5e3ad65758d08f51a4e36376285879f2720da5e70&ipo=images"]},
+  {"description":"250ml 100ml PET Plastic Sauce Squeeze Container Empty Foundation ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/250ml-100ml-PET-Plastic-Sauce-Squeeze_1601027656776.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.ejSvGpYh1at2t_I3yX2_gQHaGR%3Fpid%3DApi&f=1&ipt=c24ff21b3c38299997d057420f4a43d49ab636f35f488b9873d5eefd14e18034&ipo=images"]},
+  {"description":"100ml small glass bottle with swing","price":"N/A","websiteName":"Alibaba","productUrl":"https://chinese.alibaba.com/product-detail/100ml-small-glass-bottle-with-swing-60490298949.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.WtBiNwlxuGHjp9MfR4bNlAHaHa%3Fpid%3DApi&f=1&ipt=75bb2956b7681cd9e234d25b8f4e167495bd2835f07dbcdf3120295374996aa6&ipo=images"]},
+  {"description":"Soft Hair Oil Dye Squeeze Applicator Packaging Bottle","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Soft-Hair-Oil-Dye-Squeeze-Applicator_1600805314030.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.E3u1N0CSkbnwV3rOaVNL5gHaHZ%3Fpid%3DApi&f=1&ipt=d16f65844c901e18d27ee7d858b71e61bae62cac541df537db4299c06a489251&ipo=images"]},
+  {"description":"Luxury Empty Round Glass Perfume Bottle 50ml With White Lid - Buy Glass ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/luxury-empty-round-glass-perfume-bottle_1600768524855.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.V2rH6e0gjy-0Ad5h5-BviwAAAA%3Fpid%3DApi&f=1&ipt=080ae2ae6a31a7daa5f28705a2660295c31bf00bcec33a63696f0facca388127&ipo=images"]},
+  {"description":"Simpsen Gold Silver Bronze Color Air Plant Misters - Buy Glass Sprayer ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Simpsen-Gold-Silver-Bronze-Color-Air_1600692240517.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.kVgK17KF03Z5SSJPPBQlVAHaHa%3Fpid%3DApi&f=1&ipt=6f02da4a2a92c6a9aacdbce1f1b5af06e58d35b1748b42ff0bc58af5675cc0c4&ipo=images"]},
+  {"description":"Fine Mist Perfume Spray Pump with Crimp-on Closure - Customizable ...","price":"N/A","websiteName":"Alibaba","productUrl":"https://www.alibaba.com/product-detail/Fine-Mist-Perfume-Spray-Pump-with_60636649544.html","imageUrls":["https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.AzL4PNN0zs-IkmX3CgkwcAHaFI%3Fpid%3DApi&f=1&ipt=6a0684c9aca2976123a408e0c16826a3f29b35fac8216cdd260dd75ebfe1aa29&ipo=images"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://mx.pinterest.com/pin/klara-on-instagram-chanel-the-hair-mist-no-5-chanel-chance-eau-tendre-hair-oil-chanelbeauty-glidderandgloss-chanelbeauty-chanelobsessed--1059894093525680772/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://www.pinterest.com/pin/mov-red-potion-hair-mist-100ml_761294_na--276267758392564309/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://www.pinterest.com/pin/698761698423193301/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://in.pinterest.com/pin/rose-hair-spray-make-your-hair-smell-nice-and-grow-longer-the-little-shine--398779742008597139/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://www.pinterest.com/pin/chanel-no-5-the-hair-mist-a-quick-review--92816442310583601/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://www.pinterest.com/pin/chanel-gabrielle-chanel-hair-mist-curated-on-ltk--8514686788472559/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://www.pinterest.com/pin/diy-aromatherapy-shower-mist-video--145452262957547389/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://in.pinterest.com/pin/pin-van-haya-op-beauty-care--584342120387832173/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://in.pinterest.com/pin/880242689882051740/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://in.pinterest.com/pin/christian-dior-hair-perfume-kabuki--355291858121256511/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://in.pinterest.com/pin/726979564887355382/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://in.pinterest.com/pin/diy-cute-bottle-art-bottle-crafts-aesthetic-art-room-ideas-aesthetic-kalabymann--7951736837661473/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"kr.","price":"N/A","websiteName":"Pinterest","productUrl":"https://kr.pinterest.com/pin/18929260940378326/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://ar.pinterest.com/pin/770115605064750775/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://in.pinterest.com/pin/on-instagram--20195898325753668/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://es.pinterest.com/pin/glass-jar-painting-ideas-aesthetic--1125968736151605/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"ru.","price":"N/A","websiteName":"Pinterest","productUrl":"https://ru.pinterest.com/pin/374572894026230940/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://www.pinterest.com/pin/decorating-with-colored-glass-ohmeohmy-blog--348395721146343063/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"ph.","price":"N/A","websiteName":"Pinterest","productUrl":"https://ph.pinterest.com/pin/686236062002883062/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]},
+  {"description":"Pinterest","price":"N/A","websiteName":"Pinterest","productUrl":"https://mx.pinterest.com/pin/958140889507292628/","imageUrls":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAATlBMVEVHcEzmACP////lAAPmACPmACP72d3mACHlAB7mASPkAADmABz3usD+8fP5y8/rR1fxh5H0m6Pvd4H85enpJT7619v1rbToEDLtZnH0qbAwI5iPAAAACnRSTlMA////n6GR2h2SS2riFgAAAJtJREFUGJVFT9sWgzAIa0BnS1tbr9v+/0cXjnqWtwRIQghETBMwpRhuDLgxXpxTNcCUW85H8q8QRTMG3pNvUnqfpWYghgQ9pZmpde4g0cHktJlT20TpAmRZd5E96yxvgIK6UA0UaMITLZv5ubk60RT6aXKYFVkzTRkLXaSyyGIe68X1qNaXpnd5D2ZL9ryqs7xKy/7c8LwbX//3f+WVBZrjsvbJAAAAAElFTkSuQmCC"]}
+]`;
+
+    // Data from Specific Alibaba Links (32 items)
+    const rawData3 = `[
+  {"description": "Flat Shoulder 1oz 4oz 30ml 40ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Flat-Shoulder-1oz-4oz-30ml-40ml_1601598710309.html", "imageUrls": ["https://sc04.alicdn.com/kf/H0b34927b7541479f93f118ea5b8266db4.jpg"]},
+  {"description": "Wholesale Household Room Spray Air Freshener", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Wholesale-Household-Room-Spray-Air-Freshener_1601533963066.html", "imageUrls": ["https://sc04.alicdn.com/kf/H5fc750300c8d4d01bd8810d9b1f5726cI.png"]},
+  {"description": "Wholesale Custom Logo 30 50 100ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Wholesale-Custom-Logo-30-50-100ml_1601734663386.html", "imageUrls": ["https://sc04.alicdn.com/kf/H3f17a2f5f1fd4ed5ae60cb58fa523700o.png"]},
+  {"description": "Custom Printed 30ml 50ml 100ml 120ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Custom-Printed-30ml-50ml-100ml-120ml_1601469214688.html", "imageUrls": ["https://sc04.alicdn.com/kf/H175af4cf291445bc8b295306d2807773h.jpg"]},
+  {"description": "Unique Clear Perfume Bottle Sprayer Glass", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Unique-Clear-Perfume-Bottle-Sprayer-Glass_1601262837883.html", "imageUrls": ["https://sc04.alicdn.com/kf/H7eefd487fd6c450f899400f500d5fbf3k.jpg"]},
+  {"description": "Empty 15ml 30ml 50ml 100ml Frosted", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Empty-15ml-30ml-50ml-100ml-Frosted_1601492274358.html", "imageUrls": ["https://sc04.alicdn.com/kf/H144869657ea34a17adb24a6c91a6b772s.jpg"]},
+  {"description": "OEM Custom Luxury Perfume Bottle 30ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/OEM-Custom-Luxury-Perfume-Bottle-30ml_1601687449210.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hda2ee47743804e15a9e082b37b94eb69n.jpg"]},
+  {"description": "New Glass Water Emulsion Essence Bottle", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/New-Glass-Water-Emulsion-Essence-Bottle_1601767303106.html", "imageUrls": ["https://sc04.alicdn.com/kf/Ha067bc0c515b4b6bbb117076211683e7J.png"]},
+  {"description": "200ml Large Volume Amber Frosted Glass", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/200ml-Large-Volume-Amber-Frosted-Glass_1600688862267.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hab188054e2204e018531e36efc9930eem.jpg"]},
+  {"description": "Factory Direct 50ml Flat Square Glass", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Factory-Direct-50ml-Flat-Square-Glass_1601167756053.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hc2152976af4b412f963eb24f0eac20998.jpg"]},
+  {"description": "100ml Pump Sprayer Bottle Frosted Gradient", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/100ml-Pump-Sprayer-Bottle-Frosted-Gradient_1601516262322.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hcad07844dbb14884a691778e7ef0a2b4I.jpg"]},
+  {"description": "Glass Frosted Pump Bottle Skincare Packaging", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Glass-Frosted-Pump-Bottle-Skincare-Packaging_11000007279040.html", "imageUrls": ["https://sc04.alicdn.com/kf/A6395ee685870476eb5106675ef846ebck.jpg"]},
+  {"description": "30ml 50ml Walnut Premium Frosted Glass", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/30ml-50ml-Walnut-Premium-Frosted-Glass_1601494758757.html", "imageUrls": ["https://sc04.alicdn.com/kf/H040cfaec15744cb4ab8eabe77709bfa2D.jpg"]},
+  {"description": "Custom logo Luxury Square 100ml 50ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Custom-logo-Luxury-Square-100ml-50ml_1601666110629.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hb766eb10334242b186d26248864d7dba6.jpg"]},
+  {"description": "Eco Friendly Glass Spray Bottle with", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Eco-Friendly-Glass-Spray-Bottle-with_1601394151684.html", "imageUrls": ["https://sc04.alicdn.com/kf/H7d881119491d4baab85e56098a8dff35C.jpg"]},
+  {"description": "Factory Wholesale Gradient 30Ml Spray Perfume", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Factory-Wholesale-Gradient-30Ml-Spray-Perfume_1601598792686.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hcb9fd6864dd94f10a2be22bac7837414R.jpg"]},
+  {"description": "Luxury Perfume Bottles Empty Round Cosmetic", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Luxury-Perfume-Bottles-Empty-Round-Cosmetic_1601611979858.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hef2d9c3f05654131816d8d6f559687adS.png"]},
+  {"description": "Elegant Tea Brown Glass Cosmetic Bottle", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Elegant-Tea-Brown-Glass-Cosmetic-Bottle_1601602430987.html", "imageUrls": ["https://sc04.alicdn.com/kf/Ha779c9dcae4448e4ad391a939249e78dr.jpg"]},
+  {"description": "Wholesale New Empty Cylindrical Glass Perfume", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Wholesale-New-Empty-Cylindrical-Glass-Perfume_1601569043538.html", "imageUrls": ["https://sc04.alicdn.com/kf/H36ac876516b546b9bffcb132e5feec3dp.png"]},
+  {"description": "Custom Luxury Air Freshener Spray Bottle", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Custom-Luxury-Air-Freshener-Spray-Bottle_1601214184584.html", "imageUrls": ["https://sc04.alicdn.com/kf/H82db26c3d48a40ccb96fab71e48684dd6.png"]},
+  {"description": "Customized Color New Style Cylinder 100ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Customized-Color-New-Style-Cylinder-100ml_1601609937732.html", "imageUrls": ["https://sc04.alicdn.com/kf/H4c2c0df06975402ab909e8db92500197Y.jpg"]},
+  {"description": "New Arrival Round Shape Frosted 100ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/New-Arrival-Round-Shape-Frosted-100ml_1601609323680.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hca0ec4ba92ea4b70adfe31613d429f28H.png"]},
+  {"description": "Cosmetic Packaging Mist Small Spray Portable", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Cosmetic-Packaging-Mist-Small-Spray-Portable_1600942257316.html", "imageUrls": ["https://sc04.alicdn.com/kf/H588b0a0e601d442bbef0e03444ab9fb1o.jpg"]},
+  {"description": "Wholesale 60 80 100 120ml Eco", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Wholesale-60-80-100-120ml-Eco_1601253505352.html", "imageUrls": ["https://sc04.alicdn.com/kf/H07909c1c9956404286caa44a11f58a93e.jpg"]},
+  {"description": "Custom Hair Body Face Bottle Fine", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Custom-Hair-Body-Face-Bottle-Fine_1601433135750.html", "imageUrls": ["https://sc04.alicdn.com/kf/H63979b2934f74fde97f9675b9a696b40o.png"]},
+  {"description": "Customized Empty 100ml 120ml 150ml 180ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Customized-Empty-100ml-120ml-150ml-180ml_1601364000222.html", "imageUrls": ["https://sc04.alicdn.com/kf/H70fb23f19ce34f20b5c1e2b897a082689.jpeg"]},
+  {"description": "Custom Body Face Bottle Fine Mist", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Custom-Body-Face-Bottle-Fine-Mist_1601225227541.html", "imageUrls": ["https://sc04.alicdn.com/kf/H83d5575898a6497b84c8824f60b73c472.jpg"]},
+  {"description": "Wholesale Matte Black Pump Hair Spray", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Wholesale-Matte-Black-Pump-Hair-Spray_1601559230925.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hf413201c032d424089fcb5a03940c125q.jpg"]},
+  {"description": "Cosmetic Plastic Spray Bottle 200ml 300ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Cosmetic-Plastic-Spray-Bottle-200ml-300ml_1601399124092.html", "imageUrls": ["https://sc04.alicdn.com/kf/H93bca55bc71a435791f6b37e0751a9b39.jpg"]},
+  {"description": "Face Hair Mist Spray Bottle 180ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Face-Hair-Mist-Spray-Bottle-180ml_1601600328975.html", "imageUrls": ["https://sc04.alicdn.com/kf/H6d4ee9ba341d4da7bd0f4ffb415e9a77d.jpg"]},
+  {"description": "Custom Logo High Quality 200ml 300ml", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/Custom-Logo-High-Quality-200ml-300ml_1601222934463.html", "imageUrls": ["https://sc04.alicdn.com/kf/Hef4adeff2db54c29a1947f61f091cb24A.png"]},
+  {"description": "pink Vacuum Airless Face Hair Mist", "price": "N/A", "websiteName": "Alibaba", "productUrl": "https://www.alibaba.com/product-detail/pink-Vacuum-Airless-Face-Hair-Mist_1601005273883.html", "imageUrls": ["https://sc04.alicdn.com/kf/H34cd972c405045f7bb31420d364b5b59W.jpg"]}
+]`;
+
+    let allItemsRaw = [...JSON.parse(rawData1), ...JSON.parse(rawData2), ...JSON.parse(rawData3)];
+    // Exclure Pinterest des éléments statiques
+    const staticItems = allItemsRaw.filter(item => item.websiteName !== "Pinterest");
+    
+    // Attribuer un ID unique basé sur l'index
+    staticItems.forEach((item, index) => {
+        item.id = 'bottle_' + index;
+    });
+
+    let customBottles = JSON.parse(localStorage.getItem('bottle_custom') || '[]');
+    let hiddenBottles = JSON.parse(localStorage.getItem('bottle_hidden') || '[]');
+    let favorites = JSON.parse(localStorage.getItem('bottle_favorites') || '[]');
+    let showFavoritesOnly = false;
+
+    const grid = document.getElementById('bottle-grid');
+
+    function renderGrid() {
+        grid.innerHTML = '';
+        
+        // Fusionner statiques et personnalisés
+        let allItems = [...staticItems, ...customBottles];
+        
+        // Retirer les masqués
+        let visibleItems = allItems.filter(item => !hiddenBottles.includes(item.id));
+        
+        if (showFavoritesOnly) {
+            visibleItems = visibleItems.filter(item => favorites.includes(item.id));
+        }
+
+        document.getElementById('count-total').textContent = visibleItems.length;
+
+        visibleItems.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const isLiked = favorites.includes(item.id);
+            const heartClass = isLiked ? 'btn-like liked' : 'btn-like';
+            const heartText = isLiked ? '❤️' : '🤍';
+
+            const imageUrl = (item.imageUrls && item.imageUrls.length > 0) ? item.imageUrls[0] : 'https://via.placeholder.com/400?text=Image+Indisponible';
+
+            let vendorClass = "AliExpress";
+            if (item.websiteName.toLowerCase().includes("alibaba")) vendorClass = "Alibaba";
+            if (item.websiteName.toLowerCase().includes("personnalisé") || item.websiteName.toLowerCase().includes("autre")) vendorClass = "Pinterest"; // Reuse red style for custom
+            
+            // Calculer un numéro d'affichage
+            let displayId = "Nouv";
+            if(item.id.startsWith("bottle_")) {
+                displayId = parseInt(item.id.replace('bottle_', '')) + 1;
+            }
+
+            card.innerHTML = `
+                <div class="card-img-wrapper">
+                    <button class="${heartClass}" data-id="${item.id}" title="Ajouter aux favoris">${heartText}</button>
+                    <button class="btn-delete" data-id="${item.id}" title="Masquer ce flacon">🗑️</button>
+                    <span class="tag">#${displayId}</span>
+                    <img src="${imageUrl}" alt="Flacon en verre" class="card-img" onerror="this.src='https://via.placeholder.com/400?text=Image+Indisponible'">
+                </div>
+                <div class="card-content">
+                    <div class="vendor ${vendorClass}">${item.websiteName}</div>
+                    <div class="description">${item.description}</div>
+                    <div class="spacer"></div>
+                    <a href="${item.productUrl}" target="_blank" rel="noopener noreferrer" class="btn">Voir le produit</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Event listeners pour les favoris
+        document.querySelectorAll('.btn-like').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = e.target.getAttribute('data-id');
+                if (favorites.includes(id)) {
+                    favorites = favorites.filter(fav => fav !== id);
+                } else {
+                    favorites.push(id);
+                }
+                localStorage.setItem('bottle_favorites', JSON.stringify(favorites));
+                renderGrid(); 
+            });
+        });
+
+        // Event listeners pour la corbeille
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(confirm("Voulez-vous vraiment masquer ce flacon ?")) {
+                    const id = e.target.getAttribute('data-id');
+                    hiddenBottles.push(id);
+                    localStorage.setItem('bottle_hidden', JSON.stringify(hiddenBottles));
+                    renderGrid();
+                }
+            });
+        });
+    }
+
+    // Boutons de contrôle
+    document.getElementById('btn-fav').addEventListener('click', (e) => {
+        showFavoritesOnly = !showFavoritesOnly;
+        if (showFavoritesOnly) {
+            e.target.classList.add('active');
+            e.target.textContent = '❤️ Afficher tous les flacons';
+        } else {
+            e.target.classList.remove('active');
+            e.target.textContent = '🤍 Afficher mes favoris uniquement';
+        }
+        renderGrid();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+        if(confirm("Restaurer tous les flacons masqués ?")) {
+            hiddenBottles = [];
+            localStorage.setItem('bottle_hidden', '[]');
+            renderGrid();
+        }
+    });
+
+    // Modal Ajouter
+    const modal = document.getElementById('add-modal');
+    document.getElementById('btn-add').addEventListener('click', () => { modal.style.display = 'flex'; });
+    document.getElementById('modal-close').addEventListener('click', () => { modal.style.display = 'none'; });
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const desc = document.getElementById('input-desc').value;
+        const url = document.getElementById('input-url').value;
+        const img = document.getElementById('input-img').value;
+        const vendor = document.getElementById('input-vendor').value;
+
+        const newItem = {
+            id: 'custom_' + Date.now(),
+            description: desc,
+            price: "N/A",
+            websiteName: vendor,
+            productUrl: url,
+            imageUrls: [img]
+        };
+
+        customBottles.push(newItem);
+        localStorage.setItem('bottle_custom', JSON.stringify(customBottles));
+        modal.style.display = 'none';
+        e.target.reset();
+        renderGrid();
+    });
+
+    // Affichage initial
+    renderGrid();
+</script>
+</body>
+</html>
